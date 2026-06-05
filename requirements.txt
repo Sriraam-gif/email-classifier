@@ -1,0 +1,5 @@
+anthropic>=0.40
+google-api-python-client>=2.140
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+tomli>=2.0 ; python_version < "3.11"

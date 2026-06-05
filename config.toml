@@ -1,0 +1,20 @@
+# Email Classifier configuration. Read by classify.py via tomllib (Python 3.11+).
+
+[model]
+# Pinned model IDs (not aliases) for reproducibility.
+primary  = "claude-haiku-4-5-20251001"  # per-email classification — cheap, fast
+fallback = "claude-sonnet-4-6"           # reserved for low-confidence escalation (Phase 5+)
+
+[classify]
+confidence_threshold = 0.6   # below this -> AI/Review tray instead of a hard label
+backfill_count       = 20    # how many recent messages to seed on first run / --backfill
+body_char_limit      = 2000  # truncate email body before sending to the API
+fewshot_limit        = 10    # max past corrections injected as few-shot examples
+learn_lookback_days  = 7     # --learn scans decisions from this many days back
+
+[labels]
+# Gmail label names the agent manages. The "AI/" prefix groups them in the sidebar.
+junk   = "AI/Junk"     # no useful value
+info   = "AI/Info"     # useful, but no action needed
+action = "AI/Action"   # you need to do something
+review = "AI/Review"   # uncertain or risky -> look before filing
